@@ -6,6 +6,7 @@ project:
     - CNAME
     - .nojekyll
     - assets/Logos/app-icon-180.png
+    - brand/kaido-email-logo.png
 
 execute:
   freeze: auto
