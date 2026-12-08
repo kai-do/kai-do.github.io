@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Open in Obsidian</title>
+<style>
+  body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#111;color:#eee;text-align:center}
+  a.btn{display:inline-block;margin-top:1rem;padding:.8rem 1.4rem;border-radius:.5rem;background:#7c3aed;color:#fff;text-decoration:none;font-size:1.1rem}
+  p{opacity:.7;word-break:break-all;max-width:90vw}
+</style>
+</head>
+<body>
+<main>
+  <h1>Open in Obsidian</h1>
+  <p id="note"></p>
+  <a id="open" class="btn" href="#">Open in Obsidian</a>
+</main>
+<script>
+(function () {
+  var f = new URLSearchParams(location.search).get("f") || "";
+  f = f.replace(/\.md$/i, "");
+  var a = document.getElementById("open");
+  if (!f) {
+    document.getElementById("note").textContent = "No note given. Use ?f=<vault path>.";
+    a.style.display = "none";
+    return;
+  }
+  var url = "obsidian://open?vault=OmegaVault&file=" + encodeURIComponent(f);
+  document.getElementById("note").textContent = f;
+  a.href = url;
+  location.href = url;
+})();
+</script>
+</body>
+</html>
